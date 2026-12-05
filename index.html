@@ -117,6 +117,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 .float{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:30}
 .float svg{width:34px;height:34px;fill:#fff}
 @media (prefers-reduced-motion:no-preference){.hero h1,.hero p,.cta{animation:in .7s both}.hero p{animation-delay:.12s}.hero .cta{animation-delay:.24s}@keyframes in{from{opacity:0;transform:translateY(14px)}}}
+/* mobile / toque: sem hover, com paralax */
+@media (hover:none),(max-width:760px){
+.btn:hover,.btn:active{transform:none!important;box-shadow:none!important}
+.btn-wa:hover{background:var(--wa)!important;filter:none!important}
+.btn-ghost:hover{background:transparent!important;border-color:currentColor!important;color:var(--on-navy)!important}
+.btn-ig:hover{filter:none!important}
+.float:hover{transform:none!important;box-shadow:0 6px 20px rgba(0,0,0,.35)!important}
+.card:hover,.proj:hover,.art:hover,.step:hover{transform:none!important;box-shadow:none!important}
+.card svg{transform:translateY(var(--py,0px))!important;transition:none!important}
+.proj svg,.art svg{transform:translateY(var(--py,0px)) scale(1.18)!important;transition:none!important}
+.hero-art svg{transform:translateY(var(--py,0px))}
+.grid-bg{background-position:0 var(--gy,0px)}
+.card,.proj,.art,.step{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -268,5 +282,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 </footer>
 
 <a class="float" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20Mendes%20Engenharia." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a>
+<script>
+(function(){
+  if(!matchMedia('(hover:none),(max-width:760px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var groups=[['.proj svg',18],['.art svg',18],['.card svg',-10],['.hero-art svg',-26]];
+  var els=[];
+  groups.forEach(function(g){document.querySelectorAll(g[0]).forEach(function(el){els.push({el:el,amp:g[1]})})});
+  var grid=document.querySelector('.grid-bg'),tick=false;
+  function run(){
+    tick=false;var vh=innerHeight;
+    els.forEach(function(o){
+      var r=o.el.parentElement.getBoundingClientRect();
+      if(r.bottom<-100||r.top>vh+100)return;
+      var d=(r.top+r.height/2-vh/2)/vh;
+      d=Math.max(-1,Math.min(1,d));
+      o.el.style.setProperty('--py',(d*o.amp).toFixed(1)+'px');
+    });
+    if(grid)grid.style.setProperty('--gy',(scrollY*0.3).toFixed(1)+'px');
+  }
+  function onScroll(){if(!tick){tick=true;requestAnimationFrame(run)}}
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  run();
+})();
+</script>
 </body>
 </html>
