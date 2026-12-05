@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mendes Engenharia | Projetos, obras e reformas</title>
+<meta name="description" content="Mendes Engenharia: projetos, construção, reformas e laudos com acompanhamento técnico do início à entrega.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf2f6;--surface:#ffffff;--ink:#0e2438;--muted:#51616f;--line:#d0dae2;
+  --navy:#0e2438;--navy2:#16344f;--accent:#7fb4c9;--on-navy:#eaf1f6;--wa:#22a06b;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a29;--surface:#112a41;--ink:#eef0f2;--muted:#a9b6c2;--line:#223f58;--navy:#06121e;--navy2:#0e2438}}
+:root[data-theme="dark"]{--bg:#0a1a29;--surface:#112a41;--ink:#eef0f2;--muted:#a9b6c2;--line:#223f58;--navy:#06121e;--navy2:#0e2438}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;font-size:100%}
+@media (min-width:1900px){html{font-size:125%}}
+@media (min-width:2500px){html{font-size:170%}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;line-height:1.6;font-size:1.05rem}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+svg{max-width:100%}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:.04em}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:1.6rem;align-items:center}
+nav a{text-decoration:none;font-weight:500;opacity:.85}
+nav a:hover{opacity:1;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.4rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn{transition:transform .25s,box-shadow .25s,background .25s,color .25s,filter .25s}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#17c15f;filter:brightness(1.05)}
+.btn-ghost{border-color:currentColor;color:var(--on-navy)}
+.btn-ghost:hover{background:var(--accent);border-color:var(--accent);color:var(--navy)}
+.float{transition:transform .25s,box-shadow .25s}
+.float:hover{transform:scale(1.15) rotate(-8deg);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+/* hero */
+.hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding-block:5rem}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.6rem);font-weight:700;text-transform:none}
+.hero p{font-size:1.2rem;max-width:34em;opacity:.88;margin:1.4rem 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;display:block}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.hero .wrap{position:relative}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-block:3rem}}
+/* sections */
+section{padding-block:5rem}
+.head{max-width:42rem;margin-bottom:2.8rem}
+.head h2{font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:700}
+.head p{color:var(--muted);margin:.8rem 0 0}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);padding:1.6rem;border-radius:4px;transition:transform .3s,box-shadow .3s,border-color .3s,background .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 16px 34px rgba(14,36,56,.2)}
+nav a.btn,nav a.btn:hover,nav a.btn:focus,nav a.btn:active{color:#fff;opacity:1}
+.card svg{transition:transform .4s}
+.card:hover svg{transform:scale(1.15) rotate(-6deg)}
+.proj{transition:transform .3s,box-shadow .3s}
+.proj:hover{transform:translateY(-8px);box-shadow:0 16px 34px rgba(14,36,56,.25)}
+.proj svg{transition:transform .5s}
+.proj:hover svg{transform:scale(1.08)}
+.proj{overflow:hidden}
+.art{transition:transform .3s,box-shadow .3s}
+.art:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(14,36,56,.25)}
+.art svg{transition:transform .6s}
+.art:hover svg{transform:scale(1.05)}
+.step{transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(14,36,56,.2)}
+.card svg{width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.8rem}
+.card h3{font-size:1.6rem;font-weight:700;margin-bottom:.4rem}
+.card p{margin:0;color:var(--muted);font-size:1rem}
+/* about */
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.about h2{font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:700;margin-bottom:1rem}
+.about p{color:var(--muted)}
+.about ul{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.7rem}
+.about li{display:flex;gap:.7rem;align-items:flex-start;font-weight:500}
+.about li::before{content:"";flex:none;width:12px;height:12px;margin-top:.5rem;background:var(--accent)}
+.art{border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.art svg{display:block;width:100%;height:auto}
+@media (max-width:900px){.about .wrap{grid-template-columns:1fr}}
+/* projects */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.proj{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.proj svg{display:block;width:100%;height:auto}
+.proj figcaption{padding:1rem 1.2rem}
+.proj b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.4rem}
+.proj span{color:var(--muted);font-size:.95rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;counter-reset:s}
+.step{padding:1.4rem;border-top:4px solid var(--accent);background:var(--surface);border-radius:0 0 4px 4px;counter-increment:s}
+.step::before{content:counter(s);display:block;font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;font-weight:700;color:var(--accent);line-height:1}
+.step h3{font-size:1.4rem;margin:.4rem 0}
+.step p{margin:0;color:var(--muted);font-size:1rem}
+/* contact */
+.contact{background:var(--navy);color:var(--on-navy);text-align:center}
+.contact h2{font-size:clamp(2.4rem,5.5vw,4.6rem);font-weight:700;max-width:16em;margin:0 auto 1rem}
+.contact p{max-width:36em;margin:0 auto 2rem;opacity:.88;font-size:1.15rem}
+.contact .cta{justify-content:center}
+.btn-ig{background:linear-gradient(45deg,#5b6fd6,#8456b8);color:#fff}
+.btn-ig:hover{filter:brightness(1.15) saturate(1.2)}
+footer{background:var(--navy);color:var(--on-navy);opacity:.9;border-top:1px solid rgba(255,255,255,.12);padding:1.6rem 0 calc(1.6rem + env(safe-area-inset-bottom,0px));font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+/* floating whatsapp */
+.float{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:30}
+.float svg{width:34px;height:34px;fill:#fff}
+@media (prefers-reduced-motion:no-preference){.hero h1,.hero p,.cta{animation:in .7s both}.hero p{animation-delay:.12s}.hero .cta{animation-delay:.24s}@keyframes in{from{opacity:0;transform:translateY(14px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.38 4 15c0 2.2.6 4.3 1.75 6.16L4 29l8.04-1.7A12 12 0 0 0 16.04 27C22.68 27 28 21.62 28 15S22.68 3 16.04 3Zm0 21.9c-1.8 0-3.55-.5-5.08-1.4l-.36-.22-4.77 1 1.02-4.64-.24-.38A9.84 9.84 0 0 1 6.2 15c0-5.42 4.42-9.84 9.84-9.84S25.8 9.58 25.8 15s-4.34 9.9-9.76 9.9Zm5.4-7.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.8-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.75-.72 2-1.4.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Mendes Engenharia">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="4" fill="#7fb4c9"/><path d="M7 27V8l10 12L27 8v19" fill="none" stroke="#0e2438" stroke-width="3.2" stroke-linejoin="round"/></svg>
+      MENDES ENGENHARIA
+    </a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato" class="btn btn-wa"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg>Orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <h1>Obras sólidas, planejadas até o último detalhe.</h1>
+      <p>Projetos, construção e reformas com responsabilidade técnica, prazo combinado e acompanhamento de um engenheiro em cada etapa.</p>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20Mendes%20Engenharia." target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a>
+        <a class="btn btn-ghost" href="https://instagram.com/mendesengenharia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>Ver obras no Instagram</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 440" role="img" aria-label="Desenho técnico de uma casa em planta e fachada">
+        <g fill="none" stroke="#eaf1f6" stroke-width="2" stroke-linejoin="round">
+          <path d="M40 390h440" stroke="#7fb4c9" stroke-width="3"/>
+          <rect x="70" y="210" width="250" height="180"/>
+          <path d="M55 210 195 110l140 100z" />
+          <rect x="105" y="250" width="50" height="60"/><rect x="235" y="250" width="50" height="60"/>
+          <rect x="165" y="320" width="50" height="70"/>
+          <rect x="340" y="150" width="140" height="240" fill="rgba(240,165,0,.08)"/>
+          <path d="M340 190h140M340 230h140M340 270h140M340 310h140M340 350h140" stroke-opacity=".5"/>
+          <path d="M395 150v240M440 150v240" stroke-opacity=".5"/>
+        </g>
+        <g stroke="#7fb4c9" stroke-width="1.5" fill="none"><path d="M70 420h250M70 414v12M320 414v12"/><path d="M500 150v240M494 150h12M494 390h12"/></g>
+        <g fill="#7fb4c9" font-family="Barlow,sans-serif" font-size="14"><text x="170" y="412">12,50 m</text><text x="506" y="275" transform="rotate(90 506 275)" text-anchor="middle">18,00 m</text></g>
+        <circle cx="195" cy="165" r="22" fill="none" stroke="#7fb4c9" stroke-width="2" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head">
+      <h2>O que a Mendes Engenharia faz por você</h2>
+      <p>Da ideia no papel à chave na mão: cuidamos de cada fase para que sua obra saia dentro do orçamento e com segurança.</p>
+    </div>
+    <div class="services">
+      <article class="card"><svg viewBox="0 0 40 40"><path d="M6 34V14l14-9 14 9v20zM16 34V22h8v12"/></svg><h3>Projetos residenciais</h3><p>Projeto arquitetônico, estrutural e complementar, pensado para o seu terreno e o seu bolso.</p></article>
+      <article class="card"><svg viewBox="0 0 40 40"><path d="M4 34h32M8 34V18h10v16M18 34V8h14v26M12 24h2M12 28h2M23 14h4M23 20h4M23 26h4"/></svg><h3>Construção e obras</h3><p>Execução completa com mão de obra qualificada, cronograma claro e fiscalização diária.</p></article>
+      <article class="card"><svg viewBox="0 0 40 40"><path d="M25 6a8 8 0 0 0-7 11L6 29l5 5 12-12a8 8 0 0 0 11-7l-5 5-5-1-1-5z"/></svg><h3>Reformas e ampliações</h3><p>Renove ou aumente seu imóvel com o mínimo de transtorno e total controle de custos.</p></article>
+      <article class="card"><svg viewBox="0 0 40 40"><path d="M10 4h16l6 6v26H10zM26 4v6h6M16 18h12M16 24h12M16 30h7"/></svg><h3>Laudos e regularização</h3><p>Vistorias, laudos técnicos, ART e documentação para aprovar e regularizar seu imóvel.</p></article>
+      <article class="card"><svg viewBox="0 0 40 40"><path d="M6 6h28v28H6zM6 16h28M16 16v18M26 6v10"/></svg><h3>Orçamento e planejamento</h3><p>Planilha detalhada de materiais e mão de obra, para você decidir sem surpresas.</p></article>
+      <article class="card"><svg viewBox="0 0 40 40"><path d="M20 4l14 6v10c0 8-6 13-14 16C12 33 6 28 6 20V10zM14 20l5 5 8-9"/></svg><h3>Acompanhamento técnico</h3><p>Engenheiro responsável conferindo qualidade, normas e segurança em toda a obra.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="about">
+  <div class="wrap">
+    <div>
+      <h2>Engenharia feita com transparência e compromisso</h2>
+      <p>A Mendes Engenharia nasceu para entregar o que toda obra deveria ter: planejamento sério, comunicação direta e resultado que dura. Você sabe o que está sendo feito, quanto custa e quando fica pronto.</p>
+      <p>Trabalhamos com famílias, comércios e investidores, sempre com responsável técnico e respeito às normas da ABNT.</p>
+      <ul>
+        <li>Responsável técnico em todas as obras</li>
+        <li>Orçamento detalhado, sem custos escondidos</li>
+        <li>Prazos combinados e acompanhamento semanal</li>
+        <li>Materiais de qualidade e acabamento cuidadoso</li>
+      </ul>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 560 420" role="img" aria-label="Ilustração de obra com guindaste e prédio em construção">
+        <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16344f"/><stop offset="1" stop-color="#7fb4c9" stop-opacity=".85"/></linearGradient></defs>
+        <rect width="560" height="420" fill="url(#sk)"/>
+        <circle cx="440" cy="250" r="48" fill="#cfe3ee" opacity=".9"/>
+        <rect y="360" width="560" height="60" fill="#0e2438"/>
+        <g fill="#0e2438"><rect x="60" y="230" width="70" height="130"/><rect x="140" y="190" width="60" height="170"/><rect x="330" y="260" width="90" height="100"/></g>
+        <g fill="none" stroke="#eaf1f6" stroke-width="3"><rect x="230" y="150" width="90" height="210"/><path d="M230 192h90M230 234h90M230 276h90M230 318h90M275 150v210"/></g>
+        <g stroke="#7fb4c9" stroke-width="4" fill="none"><path d="M470 360V80M470 80H300M470 80l-30 34M300 80l-14 24M440 114h-20M470 80l40 0"/><path d="M300 80v90" stroke-width="2"/><rect x="290" y="170" width="20" height="14" fill="#7fb4c9"/><path d="M470 120h-18M470 160h-18M470 200h-18M470 240h-18M470 280h-18M470 320h-18" stroke-width="2"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tipos de obra que realizamos</h2>
+      <p>Alguns dos trabalhos em que a Mendes Engenharia atua. Veja mais no nosso Instagram.</p>
+    </div>
+    <div class="gallery">
+      <figure class="proj">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Casa residencial"><rect width="400" height="260" fill="#16344f"/><rect y="210" width="400" height="50" fill="#0e2438"/><path d="M80 120l120-70 120 70z" fill="#7fb4c9"/><rect x="95" y="120" width="210" height="90" fill="#eaf1f6"/><rect x="115" y="140" width="44" height="40" fill="#16344f"/><rect x="241" y="140" width="44" height="40" fill="#16344f"/><rect x="180" y="150" width="40" height="60" fill="#0e2438"/><circle cx="340" cy="50" r="22" fill="#cfe3ee"/></svg>
+        <figcaption><b>Casas e sobrados</b><span>Projeto e construção do zero</span></figcaption>
+      </figure>
+      <figure class="proj">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Prédio comercial"><rect width="400" height="260" fill="#7fb4c9"/><rect y="215" width="400" height="45" fill="#0e2438"/><rect x="120" y="40" width="160" height="175" fill="#0e2438"/><g fill="#eaf1f6" opacity=".9"><rect x="136" y="56" width="28" height="22"/><rect x="186" y="56" width="28" height="22"/><rect x="236" y="56" width="28" height="22"/><rect x="136" y="96" width="28" height="22"/><rect x="186" y="96" width="28" height="22"/><rect x="236" y="96" width="28" height="22"/><rect x="136" y="136" width="28" height="22"/><rect x="236" y="136" width="28" height="22"/><rect x="186" y="170" width="28" height="45"/></g></svg>
+        <figcaption><b>Comércios e escritórios</b><span>Obras rápidas e organizadas</span></figcaption>
+      </figure>
+      <figure class="proj">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Reforma com ferramentas"><rect width="400" height="260" fill="#0e2438"/><g fill="none" stroke="#eaf1f6" stroke-width="3" opacity=".35"><path d="M0 60h400M0 120h400M0 180h400M80 0v260M160 0v260M240 0v260M320 0v260"/></g><path d="M110 200L250 60l30 30-140 140z" fill="#7fb4c9"/><path d="M250 60l20-20 30 30-20 20z" fill="#eaf1f6"/><rect x="290" y="150" width="70" height="60" fill="#16344f" stroke="#7fb4c9" stroke-width="3"/><path d="M290 180h70M325 150v60" stroke="#7fb4c9" stroke-width="3"/></svg>
+        <figcaption><b>Reformas completas</b><span>Do projeto ao acabamento final</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="about" style="background:var(--bg)">
+  <div class="wrap" style="display:block">
+    <div class="head"><h2>Como funciona o atendimento</h2><p>Um caminho simples, do primeiro contato à entrega da obra.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Conversa inicial</h3><p>Você conta o que precisa pelo WhatsApp e agendamos uma visita técnica.</p></div>
+      <div class="step"><h3>Projeto e orçamento</h3><p>Desenvolvemos o projeto e apresentamos valores e prazos detalhados.</p></div>
+      <div class="step"><h3>Execução</h3><p>Equipe qualificada na obra, com fiscalização e relatórios de andamento.</p></div>
+      <div class="step"><h3>Entrega</h3><p>Vistoria final, documentação e garantia do serviço realizado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <h2>Vamos tirar sua obra do papel?</h2>
+    <p>Fale agora com a Mendes Engenharia e receba um orçamento sem compromisso. Respondemos rápido.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20Mendes%20Engenharia." target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+      <a class="btn btn-ig" href="https://instagram.com/mendesengenharia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>@mendesengenharia</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Mendes Engenharia. Todos os direitos reservados.</span><span>Projetos · Obras · Reformas · Laudos</span></div>
+</footer>
+
+<a class="float" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20Mendes%20Engenharia." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a>
+</body>
+</html>
